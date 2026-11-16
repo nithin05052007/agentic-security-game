@@ -1,0 +1,23 @@
+# Single-fit evaluation on the same manifest used by the completed training run.
+training_run: ???
+output_root: results/E1
+seed: ???
+max_minutes: ???  # cooperative deadline, maximum 30; includes no hard process timeout
+execute: false
+provenance_mode: git  # source_snapshot is authorized for this Git-deferred workspace
+options:
+  imgsz: ???
+  device: ???
+  conf: ???  # explicit: truncation at high confidence changes AP/PR curves
+  iou: ???  # NMS IoU, not the AP matching-IoU range
+  batch: ???
+  workers: ???
+  half: ???
+  plots: true  # needed for SDK confusion-matrix accumulation
+  max_det: ???
+
+hydra:
+  run:
+    dir: outputs/detector-eval-cli/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

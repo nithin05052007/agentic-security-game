@@ -1,0 +1,25 @@
+training_config: training_e1
+models:
+- yolo26n
+- yolo26s
+- yolo11n
+image_sizes:
+- 640
+- 960
+seeds:
+- 17
+- 29
+- 43
+max_total_hours: 132
+worker_grace_minutes: 10
+evaluation_max_minutes: 15
+evaluation_hard_minutes: 20
+evaluation_options:
+  device: '0'
+  conf: 0.001
+  iou: 0.7
+  batch: 4
+  workers: 0
+  half: false
+  plots: true
+  max_det: 300

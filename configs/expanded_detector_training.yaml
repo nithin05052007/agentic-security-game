@@ -1,0 +1,43 @@
+model_weights: results/detector_recovery_capacity_training/20261026T141203832810Z/fit/weights/best.pt
+dataset_dir: data/processed/birdsai_expanded_train_v1
+manifest: data/splits/manifest_expanded_train_v1.json
+output_root: results/expanded_detector_training
+seed: 17
+max_minutes: 90
+execute: false
+provenance_mode: source_snapshot
+allow_long_run: true
+options:
+  epochs: 12
+  imgsz: 960
+  batch: 4
+  device: '0'
+  workers: 0
+  amp: true
+  optimizer: AdamW
+  lr0: 5.0e-05
+  weight_decay: 0.001
+  nbs: 64
+  warmup_epochs: 1.0
+  cos_lr: true
+  patience: 6
+  close_mosaic: 0
+  plots: false
+  cache: false
+  freeze: 2
+  warmup_bias_lr: 5.0e-05
+  cls_pw: 0.25
+augmentation:
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.0
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 0.0
+  mixup: 0.0
+  copy_paste: 0.0
+  scale: 0.15
+  translate: 0.05
+  degrees: 0.0
+  shear: 0.0
+  perspective: 0.0

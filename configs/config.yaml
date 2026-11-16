@@ -1,0 +1,22 @@
+# @package _global_
+defaults:
+  - _self_
+  - data: birdsai
+  - detector: yolo26
+  - calib: platt
+  - belief: bayes
+  - game: sse
+  - sim: synthetic
+  - experiment: default
+
+seed: 42
+project_name: "asg"
+output_dir: "results"
+
+# Common paths resolved using pathlib relative to project root
+paths:
+  root: "."
+  data_dir: "dataset"
+  runs_dir: "runs"
+  results_dir: "results"
+  configs_dir: "configs"

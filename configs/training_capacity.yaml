@@ -1,0 +1,11 @@
+# One-epoch memory/runtime pilot for the largest planned model/resolution.
+defaults:
+  - training_pilot
+  - _self_
+
+model_weights: data/weights/initial/yolo26s.pt
+output_root: results/E1_capacity
+options:
+  imgsz: 960
+  batch: 4
+  amp: true

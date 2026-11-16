@@ -1,0 +1,16 @@
+{
+  "dataset": "BIRDSAI Validation Split (zero-leakage sequence split)",
+  "num_frames": 182,
+  "grid_size": 10,
+  "num_cells": 100,
+  "conf_threshold": 0.15,
+  "iou_threshold": 0.5,
+  "total_gt": 824,
+  "total_tp": 324,
+  "total_fp": 486,
+  "total_emitted_boxes": 810,
+  "pi": 0.4,
+  "sensitivity": 0.3932,
+  "false_alarm": 0.026703,
+  "fp_per_frame": 2.6703
+}

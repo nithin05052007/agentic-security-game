@@ -1,0 +1,43 @@
+defaults:
+- training
+- _self_
+model_weights: data/weights/initial/yolo26n.pt
+dataset_dir: data/processed/birdsai_real_v1
+manifest: data/splits/manifest_official_v1.json
+output_root: results/E1_training
+seed: 17
+max_minutes: 360
+execute: false
+provenance_mode: source_snapshot
+allow_long_run: true
+options:
+  epochs: 100
+  imgsz: 640
+  batch: 4
+  device: '0'
+  workers: 0
+  amp: true
+  optimizer: AdamW
+  lr0: 0.001
+  weight_decay: 0.0005
+  nbs: 64
+  warmup_epochs: 3.0
+  cos_lr: true
+  patience: 20
+  close_mosaic: 10
+  plots: false
+  cache: false
+augmentation:
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.0
+  fliplr: 0.5
+  flipud: 0.0
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+  scale: 0.5
+  translate: 0.1
+  degrees: 0.0
+  shear: 0.0
+  perspective: 0.0

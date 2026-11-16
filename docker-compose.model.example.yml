@@ -1,0 +1,18 @@
+services:
+  asg-api:
+    environment:
+      ASG_MODEL_WEIGHTS: /models/best.pt
+    volumes:
+      - type: bind
+        source: ${ASG_HOST_MODEL_WEIGHTS:?Set this to a local detector weights file}
+        target: /models/best.pt
+        read_only: true
+
+  asg-dashboard:
+    environment:
+      ASG_MODEL_WEIGHTS: /models/best.pt
+    volumes:
+      - type: bind
+        source: ${ASG_HOST_MODEL_WEIGHTS:?Set this to a local detector weights file}
+        target: /models/best.pt
+        read_only: true

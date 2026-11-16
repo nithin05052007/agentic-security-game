@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or empirical benchmark, please cite it as below."
+title: "Agentic Security Game (ASG): Calibrated Aerial Thermal Perception and Stackelberg Security Games for Anti-Poaching UAV Patrols"
+authors:
+  - name: "ASG Research Team"
+version: 0.1.0
+license: MIT
+keywords:
+  - "anti-poaching"
+  - "game theory"
+  - "stackelberg security games"
+  - "aerial thermal perception"
+  - "bayesian belief filter"
+  - "yolo26"
+  - "birdsai"
+repository-code: "https://github.com/nithin05052007/agentic-security-game"

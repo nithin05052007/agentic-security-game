@@ -1,0 +1,14 @@
+solver: "sse_highs"  # sse_highs, origami, suqr
+grid_size: 10
+resources: 5
+num_uavs: 2
+uav_footprint: 3
+c_pen: 2.0
+g_gain: 1.0
+epsilon_attacker: 0.1
+suqr_weights:
+  w1: -2.0  # coverage deterrence (negative)
+  w2: 1.0   # reward sensitivity (positive)
+  w3: 1.0   # penalty sensitivity (positive)
+  w4: 1.0   # belief/sighting sensitivity (positive)
+suqr_restarts: 20

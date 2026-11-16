@@ -1,0 +1,4 @@
+ledger: outputs/phase1-reduced/20261025T155641902683Z/state.json
+bootstrap_seed: 17
+bootstrap_samples: 10000
+output_root: results/E1_summary

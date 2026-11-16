@@ -1,0 +1,8 @@
+{
+  "rows": 10,
+  "cols": 10,
+  "seed": 17,
+  "budget": 5,
+  "patrol_units": 2,
+  "base": 0
+}

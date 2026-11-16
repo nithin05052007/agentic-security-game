@@ -1,0 +1,8 @@
+model_name: "yolo26n"
+# Fixed cell by human scope decision; representative seed chosen on validation.
+# See results/E1_selection/reduced-20261025T155641902683Z/metrics.json.
+weights_path: "results/E1_training/yolo26n_640/seed_17/20261025T111712721163Z/fit/weights/best.pt"
+conf_threshold: 0.15
+iou_threshold: 0.5
+imgsz: 640
+device: "cpu"  # override to 'cuda:0' when CUDA PyTorch is installed

@@ -1,0 +1,5 @@
+# Direct CUDA package pins; not a complete dependency lock.
+# Download approval required by AGENTS.md (>1 GB possible).
+--index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130

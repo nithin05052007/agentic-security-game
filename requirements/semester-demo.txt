@@ -1,0 +1,4 @@
+# Optional exact security-game solver for the small semester studio.
+# Manual BFS/heap planning and the classic lab need only Python's standard library.
+numpy==2.2.6
+scipy==1.15.3

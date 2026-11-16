@@ -1,0 +1,24 @@
+# Environment Record (Phase 0 Audit)
+Recorded: 2026-10-20
+OS: Windows 11 (AMD64)
+Python: 3.10.11
+
+# Core Packages
+PyTorch: 2.14.1+cpu
+Torchvision: 0.29.1+cpu
+CUDA Available: False (CPU build currently installed)
+Ultralytics YOLO: 8.4.171
+PuLP: 3.3.2
+NumPy: 2.2.6
+OpenCV: 5.0.0.93
+
+# Host Hardware
+GPU: NVIDIA GeForce RTX 5070 Laptop GPU
+Driver Version: 610.88
+CUDA UMD Version: 13.3
+GPU Memory: 8151 MiB (8 GB)
+
+# Note on CUDA PyTorch
+The existing prototype environment used a CPU-only PyTorch build.
+The hardware supports CUDA 13.x / 12.x.
+In accordance with Rule 5, installing the >1 GB CUDA PyTorch package requires explicit approval before Phase 1 detector training.

@@ -1,0 +1,9 @@
+selection: results/E1_selection/reduced-20261025T155641902683Z/metrics.json
+output_root: results/E2_cache
+seed: 17
+imgsz: 640
+device: "0"
+conf: 0.15
+iou: 0.5
+max_det: 300
+noise_levels: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]

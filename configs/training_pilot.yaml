@@ -1,0 +1,24 @@
+# Engineering pilot on the corrected BIRDSAI split; not the final E1 protocol.
+# Human authorized necessary training time and deferred Git on 2026-10-25.
+defaults:
+  - training
+  - _self_
+
+model_weights: yolo26n.pt
+dataset_dir: dataset
+manifest: data/splits/manifest_v2.json
+output_root: results/E1_pilot
+seed: 17
+max_minutes: 15
+execute: false
+provenance_mode: source_snapshot
+allow_long_run: true
+options:
+  epochs: 1
+  imgsz: 640
+  batch: 4
+  device: '0'
+  workers: 0
+  amp: false
+  plots: false
+augmentation: {}

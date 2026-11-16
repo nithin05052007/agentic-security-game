@@ -1,0 +1,150 @@
+{
+  "recorded_utc": "2026-10-25T16:07:24.988514+00:00",
+  "scope": "Human-approved reduced Phase 1 complete; original model/resolution comparison omitted; whole project incomplete",
+  "git_sha": null,
+  "provenance_deviation": "Human authorized source snapshots and deferred Git",
+  "cpu_suite": {
+    "artifact": "outputs/verification/native-training/reduced-cpu-suite.xml",
+    "tests": 254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cuda_environment_suite": {
+    "artifact": "outputs/verification/native-training/reduced-cuda-suite.xml",
+    "tests": 254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "wheel": {
+    "artifact": "outputs/verification/native-training/wheels/asg-0.1.0-py3-none-any.whl",
+    "sha256": "36c1d95732070fa8fb4a732558cbe91130a4b06dec51c7e6ea9b43c37c40bb98",
+    "packaged_python_files_compared": 74,
+    "all_match": true,
+    "scope": "Historical build against earlier source, not current reporting changes"
+  },
+  "native_sdk_check": "outputs/verification/native-training/20261025T091011821698Z/smoke.json",
+  "birdsai_v1_pilot": "results/E1_pilot/20261025T085805067708Z/metrics.json",
+  "birdsai_v2_capacity": "results/E1_capacity/20261025T092005437433Z/metrics.json",
+  "v2_data_audit": "results/E1_data/20261025T091429062515Z/metrics.json",
+  "official_download": "data/raw/birdsai-official/download_state.json",
+  "pipeline": "outputs/phase1-pipeline/20261025T103056892467Z/state.json",
+  "checks_passed": [
+    "ruff source/tests plus new scripts",
+    "ruff format",
+    "mypy",
+    "local Markdown links",
+    "legacy copy comparison",
+    "credential-pattern scan",
+    "offline wheel build and source-byte comparison"
+  ],
+  "unmeasured": [
+    "Final E1 training/evaluation matrix",
+    "Phase 1 acceptance review",
+    "Expanded official-data calibration and later-phase reruns"
+  ],
+  "continuation_schedule": {
+    "automation_id": "continue-security-game-project",
+    "status": "ACTIVE",
+    "interval_minutes": 30,
+    "authorization": "Explicit human approval in this chat on 2026-10-25"
+  },
+  "official_data": {
+    "run_dir": "D:\\agentic-security-game\\results\\E1_official_data\\20261025T111254022290Z",
+    "status": "completed",
+    "statistics": {
+      "total_images": 2483,
+      "total_annotations": 7557,
+      "num_sequences": 27,
+      "unique_sequences": [
+        "0000000010",
+        "0000000011",
+        "0000000012",
+        "0000000054",
+        "0000000055",
+        "0000000056",
+        "0000000058",
+        "0000000060",
+        "0000000061",
+        "0000000062",
+        "0000000065",
+        "0000000067",
+        "0000000349",
+        "0000000351",
+        "0000000352",
+        "0000000353",
+        "0000000354",
+        "0000000355",
+        "0000000357",
+        "0000000358",
+        "0000000359",
+        "0000000361",
+        "0000000362",
+        "0000000363",
+        "0000000364",
+        "0000000367",
+        "0000000371"
+      ],
+      "background_images": 699,
+      "annotated_images": 1784,
+      "class_counts": {
+        "elephant": 4401,
+        "human": 1330,
+        "giraffe": 1129,
+        "lion": 598,
+        "dog": 99
+      },
+      "size_distribution": {
+        "small": 4326,
+        "medium": 3183,
+        "large": 48
+      },
+      "images_by_source": {
+        "real": 2483
+      },
+      "annotations_by_source": {
+        "real": 7557
+      },
+      "split_class_counts": {
+        "test": {
+          "elephant": 375,
+          "human": 208,
+          "giraffe": 92
+        },
+        "train": {
+          "elephant": 3349,
+          "human": 980,
+          "giraffe": 980,
+          "lion": 436,
+          "dog": 99
+        },
+        "val": {
+          "elephant": 677,
+          "lion": 162,
+          "human": 142,
+          "giraffe": 57
+        }
+      },
+      "split_counts": {
+        "train": 1683,
+        "val": 400,
+        "test": 400
+      }
+    },
+    "source_hash": "70e4c05d35892dc3a8bd96cf45043bf327f4105a22c27bf71070683258c5480a",
+    "config_hash": "f688f4b19d5d7c87cc272ef0b2e64804920dc9fe2fd5a29008592355fbb54a35"
+  },
+  "official_capacity": "results/E1_capacity_official/20261025T111338354567Z/metrics.json",
+  "matrix": "outputs/phase1-matrix/20261025T111652987235Z/state.json",
+  "matrix_source_hash_matches_current": false,
+  "matrix_status": "Intentionally stopped by human scope reduction; original frozen source retained in archive",
+  "reduced_phase1": {
+    "ledger": "outputs/phase1-reduced/20261025T155641902683Z/state.json",
+    "summary": "results/E1_summary/20261025T160451299683Z/metrics.json",
+    "walkthrough": "docs/walkthroughs/phase-1-reduced.md",
+    "status": "completed_under_human_amendment",
+    "original_task_3": "omitted comparisons; not fully satisfied",
+    "day_night": "TODO: not yet measured"
+  }
+}

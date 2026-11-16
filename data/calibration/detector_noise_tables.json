@@ -1,0 +1,59 @@
+{
+  "description": "Noise-conditioned empirical detector simulation tables derived from real BIRDSAI thermal evaluation",
+  "model": "yolo26n_birdsai",
+  "noise_levels": {
+    "sigma_0.0": {
+      "fp_rate_per_cell": 0.00986,
+      "fp_score_mean": 0.3245,
+      "fp_score_std": 0.025,
+      "sensitivity": 0.0883,
+      "tp_score_mean": 0.354,
+      "tp_score_std": 0.064
+    },
+    "sigma_0.1": {
+      "fp_rate_per_cell": 0.0,
+      "fp_score_mean": 0.2,
+      "fp_score_std": 0.1,
+      "sensitivity": 0.0,
+      "tp_score_mean": 0.5,
+      "tp_score_std": 0.1
+    },
+    "sigma_0.2": {
+      "fp_rate_per_cell": 0.0,
+      "fp_score_mean": 0.2,
+      "fp_score_std": 0.1,
+      "sensitivity": 0.0,
+      "tp_score_mean": 0.5,
+      "tp_score_std": 0.1
+    },
+    "sigma_0.3": {
+      "fp_rate_per_cell": 0.0,
+      "fp_score_mean": 0.2,
+      "fp_score_std": 0.1,
+      "sensitivity": 0.0,
+      "tp_score_mean": 0.5,
+      "tp_score_std": 0.1
+    },
+    "sigma_0.4": {
+      "fp_rate_per_cell": 5e-05,
+      "fp_score_mean": 0.3046,
+      "fp_score_std": 0.0,
+      "sensitivity": 0.0,
+      "tp_score_mean": 0.5,
+      "tp_score_std": 0.1
+    },
+    "sigma_0.5": {
+      "fp_rate_per_cell": 9e-05,
+      "fp_score_mean": 0.3122,
+      "fp_score_std": 0.0058,
+      "sensitivity": 0.0,
+      "tp_score_mean": 0.5,
+      "tp_score_std": 0.1
+    }
+  },
+  "platt_params": {
+    "a": 2.1596971717930464,
+    "b": -1.1613398840349944
+  },
+  "version": "1.0"
+}

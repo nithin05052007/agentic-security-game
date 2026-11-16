@@ -1,0 +1,8 @@
+# Explicitly approved by the human on 2026-10-25. No simulation archive.
+output_dir: data/raw/birdsai-official
+max_total_bytes: 4500000000
+max_extracted_bytes: 12000000000
+download_retry_limit: 2
+archives:
+  - https://lilawildlife.blob.core.windows.net/lila-wildlife/conservationdrones/v01/conservation_drones_train_real.zip
+  - https://lilawildlife.blob.core.windows.net/lila-wildlife/conservationdrones/v01/conservation_drones_test_real.zip

@@ -1,0 +1,2 @@
+dataset_dir: data/processed/birdsai_real_v1
+manifest: data/splits/manifest_official_v1.json

@@ -1,0 +1,22 @@
+model_weights: ???
+dataset_dir: data/processed/birdsai_real_v1
+manifest: data/splits/manifest_official_v1.json
+output_root: results/E1_training
+seed: ???
+max_minutes: ???
+execute: false
+provenance_mode: git
+allow_long_run: false
+options:
+  epochs: ???
+  imgsz: ???
+  batch: ???
+  device: ???
+  workers: ???
+  amp: ???
+augmentation: ???
+hydra:
+  run:
+    dir: outputs/training-cli/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

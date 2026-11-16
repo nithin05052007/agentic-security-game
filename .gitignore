@@ -1,0 +1,87 @@
+# Environments
+venv/
+venv-gpu/
+.venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Coverage
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Hydra & MLflow
+# Raw runs stay local; selected figures need an explicit, reviewed force-add.
+results/
+outputs/
+Ultralytics/
+multirun/
+mlruns/
+.mlflow/
+
+# Weights & Dataset
+runs/
+dataset/
+data/raw/
+data/processed/
+data/official-annotation-metadata/
+*.pt
+*.onnx
+*.engine
+*.zip
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local work products and unreviewed media (not source distribution)
+.agents/
+scratch/
+antigravity_pack/
+sample_demo_images/
+presentation/
+submission/
+team 13 aars/
+*.log
+coverage.xml
+
+# Regenerable YOLO split exports contain machine-local absolute paths
+/data/splits/*.txt
+/data/splits/*.yaml
+/data/splits/export_*/

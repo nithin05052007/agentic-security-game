@@ -1,0 +1,11 @@
+base_manifest: data/splits/manifest_official_v1.json
+raw_dir: data/raw/birdsai-official
+dataset_dir: data/processed/birdsai_expanded_train_v1
+manifest: data/splits/manifest_expanded_train_v1.json
+output_root: results/detector_training_expansion
+max_additional_per_sequence: 200
+animal_species_to_yolo:
+  1: 1
+  2: 4
+  3: 2
+  4: 0

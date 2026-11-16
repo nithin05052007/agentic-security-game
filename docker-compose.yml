@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  asg-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: asg-surveillance-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PORT=8000
+      - ASG_MODEL_WEIGHTS=${ASG_MODEL_WEIGHTS:-}
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl -fsS http://localhost:8000/health |
+          grep -Eq '"status"[[:space:]]*:[[:space:]]*"healthy"'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  asg-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: asg-dashboard
+    command: ["streamlit", "run", "src/asg/serve/dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ASG_MODEL_WEIGHTS=${ASG_MODEL_WEIGHTS:-}
+    depends_on:
+      - asg-api
+    restart: unless-stopped

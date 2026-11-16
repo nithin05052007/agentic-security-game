@@ -1,0 +1,12 @@
+experiment_name: "default_benchmark"
+num_seeds: 20
+alpha_ci: 0.05
+planners:
+  - B0_uniform
+  - B1_static_prior_sse
+  - B2_binary_reactive
+  - B3_legacy_agentic
+  - B4_ours
+  - B5_oracle
+noise_sweep: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
+save_artifacts: true

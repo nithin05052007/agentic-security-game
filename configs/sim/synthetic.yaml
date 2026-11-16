@@ -1,0 +1,11 @@
+grid_height: 10
+grid_width: 10
+num_resources: 5
+num_uavs: 2
+uav_footprint_radius: 1  # 3x3 window
+poacher_arrival_rate: 0.3
+poacher_speed: 1.0
+episode_length: 50
+noise_level: 0.2
+attacker_model: "suqr"  # suqr, rational
+seeds: 20

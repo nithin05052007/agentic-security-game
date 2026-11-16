@@ -1,0 +1,16 @@
+name: birdsai
+dataset_dir: "dataset"
+train_images: "dataset/train/images"
+valid_images: "dataset/valid/images"
+test_images: "dataset/test/images"
+
+classes:
+  threat:
+    - human
+  target_value:
+    - lion
+    - elephant
+    - giraffe
+    - dog
+
+imgsz: 640

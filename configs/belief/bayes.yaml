@@ -1,0 +1,15 @@
+# Bayesian spatial belief filter hyperparameters
+# Empirical parameters pi, sensitivity, false_alarm estimated from validation split
+# Reference: SPEC §6, data/calibration/belief_params.json
+method: "bayes"
+grid_size: 10
+lambda_diff: 0.10
+kappa_prior: 0.05
+tau_indep: 0.50
+pi_prevalence: 0.4000
+sensitivity_s: 0.3932
+false_alarm_f: 0.0267
+b0_default: 0.05
+min_belief: 1e-4
+max_belief: 0.9999
+animal_ema_alpha: 0.90

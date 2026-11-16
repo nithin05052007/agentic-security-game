@@ -1,0 +1,8 @@
+{
+  "selection": "results/E1_selection/reduced-20261025T155641902683Z/metrics.json",
+  "default_sequence": "0000000357",
+  "imgsz": 640,
+  "confidence": 0.15,
+  "iou": 0.5,
+  "background_threat": 0.05
+}
