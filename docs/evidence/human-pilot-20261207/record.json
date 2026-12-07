@@ -1,0 +1,80 @@
+{
+  "status": "completed_bounded_pilot",
+  "seed": 20261207,
+  "task": "Human-only detection; animals are background. Not comparable to prior five-class mAP.",
+  "test_status": "Same historical whole-sequence split, already inspected in earlier development. Not untouched external validation.",
+  "git_sha": "74040e1280726b200697359aa9f3ec0b6e15157b",
+  "source_sha256": "48e17e14f8de1da85c80bb509443972701b0455d4535de04c40f5269c4bf65af",
+  "manifest_sha256": "33274c773de0d1b97a7863ff0a9db348020d1739546cf7d63cd84ea3913a7517",
+  "config": {
+    "epochs": 3,
+    "imgsz": 640,
+    "batch": 8,
+    "device": "cpu",
+    "workers": 0,
+    "optimizer": "AdamW",
+    "lr0": 0.0002,
+    "weight_decay": 0.0005,
+    "freeze": 10,
+    "amp": false,
+    "plots": false,
+    "cache": false,
+    "max_minutes": 8,
+    "training_selection": "Up to 60 human-positive frames per training sequence; up to 100 uniformly spaced negative training frames. Selection uses training labels only."
+  },
+  "versions": {
+    "ultralytics": "8.4.229",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6",
+    "opencv-python": "5.1.0.95"
+  },
+  "split_counts": {
+    "train": 340,
+    "val": 400,
+    "test": 400
+  },
+  "human_training_sequences": [
+    "0000000011",
+    "0000000355",
+    "0000000361",
+    "0000000362",
+    "0000000371"
+  ],
+  "initial_weights": {
+    "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt",
+    "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+    "bytes": 5544453
+  },
+  "training_seconds": 286.64652449999994,
+  "budget_exhausted": false,
+  "best_weights_sha256": "3544390d30f3abf9ce441b49dc80045046e77054c3f84581d4152344321b82cc",
+  "best_weights_path": "results\\human-recovery-20261207\\fit\\weights\\best.pt",
+  "metrics": [
+    {
+      "model": "pretrained_person",
+      "map50": 0.0018562429945145561,
+      "map50_95": 0.0006525378325086615,
+      "precision": 0.004770164787510842,
+      "recall": 0.21153846153846154,
+      "speed_ms": {
+        "preprocess": 0.36097875000450586,
+        "inference": 18.971126500000537,
+        "loss": 0.0002955000024940091,
+        "postprocess": 0.8356892500000868
+      }
+    },
+    {
+      "model": "human_finetuned",
+      "map50": 0.017287284212684037,
+      "map50_95": 0.006968689159888662,
+      "precision": 0.06949371977547107,
+      "recall": 0.08173076923076923,
+      "speed_ms": {
+        "preprocess": 0.3591357499988135,
+        "inference": 18.282523250005625,
+        "loss": 0.00026599999841891986,
+        "postprocess": 1.1814487500032556
+      }
+    }
+  ]
+}

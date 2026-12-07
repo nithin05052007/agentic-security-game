@@ -1,3 +1,10 @@
+# Internship evidence follow-up — 2026-12-07
+
+- Fixed missing PyYAML type stubs in development dependencies.
+- Added a frozen paired-seed planning benchmark and measured 400-episode evidence.
+- Reconciled current documentation and retained historical material.
+- Added bounded recovery of manifest-listed official thermal frames.
+
 # Changelog
 
 ## GitHub source preparation — 2026-11-16

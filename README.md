@@ -1,146 +1,80 @@
-# Agentic Security Game (`asg`)
+# Agentic Security Game
 
-> **Semester 3 DSA delivery:** Start with [DSA_START_HERE.md](DSA_START_HERE.md).
-> Run `python scripts/run_semester_demo.py` and open http://127.0.0.1:8765.
-> This course demo needs only Python's standard library and demonstrates BFS,
-> adjacency lists, heaps, hashing and greedy patrol assignment. The research
-> roadmap below is deferred for the current submission.
-### Calibrated Perception-to-Patrol Planning for Green Security Games
+**Thermal-perception research and reproducible patrol-planning experiments.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/downloads/release/python-31011/)
+This project connects object-detection evidence, a spatial belief filter, and Stackelberg security games. It also contains a separate classroom patrol planner using BFS and heaps.
 
-The **Agentic Security Game (`asg`)** is a research codebase for studying anti-poaching patrol planning with thermal perception and security games:
-1. **Calibrated Aerial Thermal Perception:** Fine-tuned YOLO26n on BIRDSAI thermal video. The bundled subset's corrected split is 748/170/167 images (train/val/test); see the logged [data audit](docs/DATA_PROVENANCE.md). Approved official real-data acquisition is expanding human-class coverage. Historical detector performance requires reevaluation.
-2. **2D Spatial Bayesian Belief Filter:** Spatial diffusion ($\lambda$), prior relaxation ($\kappa$), calibrated log-odds likelihood updates, negative evidence discounting, and wildlife valuation EMA.
-3. **Game-Theoretic Decision Core:** Exact Multi-LP Strong Stackelberg Equilibrium (SSE via HiGHS), ORIGAMI, and bounded-rational SUQR via projected gradient descent on a capped simplex.
-4. **Marginal-Preserving Patrol Realization:** Multi-asset randomized comb sampler with $\mathbb{E}[A_i] = x_i$ and $\|A\|_1 \le \lceil m \rceil$; fractional budgets can realize either adjacent integer patrol count.
-5. **Gymnasium Grid-Coverage Simulator (`GreenSecurityEnv`):** Empirical sensor noise tables, drifting wildlife fields, Poisson intruder arrivals, and a baseline suite. The primary evaluator models cell coverage, not feasible UAV routes; see [`docs/limitations.md`](docs/limitations.md).
-6. **Serving & Dashboard Components:** FastAPI endpoints, a Streamlit dashboard, ONNX export code, and Docker configuration are included; operational readiness has not been established.
+The research question is whether uncertain perception and memory improve patrol decisions over simpler policies. Current evidence does not establish the full pipeline as the best planner or a reliable autonomous anti-poaching system.
 
-> **Evidence status:** The human-approved [reduced Phase 1 report](docs/PHASE1_RESULTS.md) evaluates three YOLO26n/640 seeds on curated official real data. Held-out accuracy is poor; model-family/resolution comparisons were omitted. Fresh calibration and simulator results remain pending; historical figures elsewhere are not current benchmark evidence.
+## Start here
 
-See [the current project status](docs/PROJECT_STATUS.md) for verified changes,
-confirmed research settings, and outstanding acceptance criteria.
+| Goal | Entry point |
+|---|---|
+| Inspect fresh planning results | [400-episode benchmark](docs/evidence/planning-20261207/README.md) |
+| Run an interactive example without ML dependencies | `python scripts/run_semester_demo.py` |
+| Understand detector limitations | [Detector recovery](docs/DETECTOR_RECOVERY_RESULTS.md) |
+| Inspect verification and remaining work | [Current status](docs/PROJECT_STATUS.md) |
+| Prepare an interview explanation | [Portfolio brief](docs/portfolio/results_brief.md) |
 
-Detector training preparation is documented in [the training guide](docs/TRAINING.md).
-The runner defaults to a dry run and requires explicit settings and provenance.
-The human authorized hashed source snapshots while leaving Git setup deferred.
+## Implemented components
 
----
+- Whole-video split manifests and sequence-leakage checks.
+- Detection matching, calibration metrics and training/evaluation provenance.
+- Spatial belief updates, multi-LP and ORIGAMI solvers, and marginal-preserving patrol sampling.
+- A seeded cell-coverage simulator with simpler baselines.
+- FastAPI and dashboard components; detector inference requires local data and weights.
 
-## 🏗️ System Architecture
-
-```text
-Thermal Camera Feed ──> [Detector: YOLO26n / ONNX] ──> Bounding boxes + raw scores
-                             │
-                     [Persisted Platt score transform] ──> Transformed confidence score per detection
-                             │
-                  [Grid Discretization: GridSpec] ──> Fractional area cell overlaps
-                             │
-          [2D Bayesian Belief Filter (Diffusion + Odds)] ──> Threat belief b_i(t), Animal value v_i(t)
-                             │
-            [Payoffs Matrix Builder (SPEC §7.1)] ──> Defender (R_d, P_d) & Attacker (R_a, P_a)
-                             │
-            [Stackelberg Solver: ORIGAMI / SUQR] ──> Continuous mixed coverage x in [0, 1]^N
-                             │
-             [Action Sampler: Comb Sampling] ──> Realised patrol cells A in {0, 1}^N
-                             │
-                   ┌─────────┴─────────┐
-                   ▼                   ▼
-       [FastAPI Microservice]   [Streamlit Dashboard]
+```mermaid
+flowchart LR
+  A[Thermal detections] --> B[Score transformation and spatial belief]
+  B --> C[Security-game coverage probabilities]
+  C --> D[Sampled patrol cells]
+  D --> E[Synthetic coverage evaluation]
 ```
 
----
+## Evidence, including negative results
 
-## ⚡ Quickstart
+The fresh benchmark uses 20 paired seeds in each of four attacker/noise conditions and compares five policies: 400 episodes. It uses the corrected evaluator but **historical sensor/calibration assumptions**, not newly validated thermal predictions. Configurations, raw episode metrics, hashes, confidence intervals and Holm-adjusted comparisons are included in the [run directory](docs/evidence/planning-20261207/README.md).
 
-### 1. Environment Setup
+The reactive policy has the highest mean protected value in all four measured conditions. The belief-aware policy is not uniformly superior. This result is retained rather than tuning on the evaluation seeds. The simulator evaluates abstract cell coverage, not feasible drone routes or field deployment.
+
+The separately reported detector recovery reached 11.52% held-out mAP50; human AP50 was 4.92%. Its raw local runs and weights are not included in this source distribution, so these are historical reported figures, not independently reproduced here. Fresh calibration and an independent sequence evaluation remain necessary.
+
+The deleted dataset has now been reconstructed: **2,483 official thermal frames and labels**. A new bounded human-only pilot achieved **1.73% AP50**, versus **0.19%** for the pretrained person detector; performance remains poor. [Full pilot evidence and reproduction](docs/evidence/human-pilot-20261207/README.md) distinguish this new experiment from the historical five-class model.
+
+## Reproduce source-only checks
+
+Use Python 3.10 in an isolated environment. On Linux/macOS activate with `source .venv/bin/activate`.
+
 ```powershell
-# Run from the project folder
-
-# Create and activate virtual environment
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-
-# Install core and serving dependencies
-pip install -e .[dev,serve]
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[dev,serve]"
+python -m ruff check src/ tests/
+python -m ruff format --check src/ tests/
+python -m mypy src/asg/
+python -m pytest tests/ -m "not gpu and not slow"
+python scripts/check_docs.py
+python scripts/check_semester_demo.py
 ```
 
-### 2. Run Verification & Quality Gates
+The verified Windows package snapshot is in [requirements](requirements/portfolio-windows-py310.txt); it is not a universal lock. No GPU or thermal dataset is needed for these checks. A historical-results check is skipped when excluded local logs are absent.
+
+## Reproduce the planning experiment
+
 ```powershell
-# Run the CPU test suite
-pytest tests/
-
-# Linter and formatting check
-ruff check src/ tests/
-ruff format --check src/ tests/
-
-# Strict type checking on core packages
-mypy src/asg/
+python scripts/run_portfolio_benchmark.py --output results/portfolio/new-run
 ```
 
-### 3. Launch Surveillance Dashboard
-```powershell
-streamlit run src/asg/serve/dashboard.py
-```
-Open [http://localhost:8501](http://localhost:8501) for qualitative image-plane perception and a synthetic reserve demo. Thermal frames require local detector weights, the sequence manifest, dataset images, and calibration artifacts. Missing perception artifacts leave the forest tab available. The browser animation is an independent illustration, separate from the Python benchmark.
+The output directory must be new. The [protocol](configs/portfolio_benchmark.json) fixes all conditions before execution. Runs save the revision, source/calibration hashes, package versions, all episodes and comparisons. No training or external download is performed.
 
-### 4. Launch FastAPI REST Service
-```powershell
-uvicorn asg.serve.api:app --host 0.0.0.0 --port 8000
-```
-- Interactive Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs)
-- Endpoints:
-  - `GET /health`: Service health and model status
-  - `POST /frame`: Frame detection, probability calibration, and belief update
-  - `GET /belief`: Current 2D threat belief and animal valuation arrays
-  - `POST /plan`: Solve security game and sample discrete patrol waypoints
-  - `POST /reset`: Reset spatial belief filter
+## Classroom versus research inference
 
-### 5. Docker Deployment
-```bash
-docker compose up --build
-```
+`python scripts/run_semester_demo.py` starts the independent synthetic DSA demonstration; see [DSA_START_HERE.md](DSA_START_HERE.md). Its animation does not measure detector quality.
 
-The default image does not bundle model weights. `/health` reports `degraded` until weights are mounted and `ASG_MODEL_WEIGHTS` points to the mounted file. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for the example Compose override. Container execution has not yet been verified on a clean clone.
+The research API starts with `uvicorn asg.serve.api:app --host 127.0.0.1 --port 8000`. Without local weights, health is degraded and frame inference is unavailable. The service shares belief state across requests; multi-user isolation is not established. See [deployment scope](docs/DEPLOYMENT.md).
 
----
+No field protection improvement, real-world poacher identification, flight control or production readiness is established. A human detection is not proof of poaching. See the [specification](docs/SPEC.md) and [historical overview](README_RESEARCH_HISTORY.md).
 
-## 📊 Empirical Benchmarks Summary
-
-> **Status:** The detector results below predate the corrected whole-sequence split; simulator results predate the corrected marginal-coverage evaluator; and E6 dropped its Variant A flag. Treat those figures as historical pending reruns. The isolated solver benchmark is not affected by these specific corrections.
-
-Current detector evidence is documented in [the reduced Phase 1 report](docs/PHASE1_RESULTS.md).
-Historical research reports reference local, excluded `results/` artifacts; the source
-upload does not include those logs and does not independently substantiate their numbers.
-Fresh calibration and planning comparisons: **TODO: not yet measured**.
-See [limitations](docs/limitations.md) before interpreting any historical claims.
-
----
-
-## 📚 Project Documentation
-
-- **[System Specification & Mathematics](docs/SPEC.md)**: Payoffs, Bayesian log-odds equations, ORIGAMI, and SUQR autograd.
-- **[Task Plan & Acceptance Gates](docs/TASKS.md)**: Phased delivery milestones.
-- **[Results Summary & Findings](docs/results_summary.md)**: Full empirical report with statistical hypothesis tests.
-- **[Model Card](docs/model_card.md)**: Formal Hugging Face / Google model documentation.
-- **[Limitations & Failure Modes](docs/limitations.md)**: Technical limitations and operational boundaries.
-- **[Walkthrough Archive](docs/walkthroughs/)**: Phase-by-phase audit walkthroughs.
-
----
-
-## 📜 Citation
-
-```bibtex
-@software{asg2026,
-  title = {Agentic Security Game (ASG): Calibrated Aerial Thermal Perception and Stackelberg Security Games for Anti-Poaching UAV Patrols},
-  author = {ASG Research Team},
-  year = {2026},
-  version = {0.1.0},
-  url = {https://github.com/nithin05052007/agentic-security-game}
-}
-```
-
-For source upload scope, local verification and remaining limitations, see the
-[GitHub preparation checklist](docs/GITHUB_UPLOAD.md).
+The source is MIT licensed; third-party datasets and models retain their own terms. Describe individual contributions truthfully; team metadata does not establish who implemented each component.

@@ -1,3 +1,5 @@
+> Historical research material. Use [current verified status](PROJECT_STATUS.md) for portfolio claims; older detector/planning scores and deployment wording are not current evidence.
+
 # Empirical Results Summary & Experimental Findings
 
 **Codebase:** `asg` (Agentic Security Game)  

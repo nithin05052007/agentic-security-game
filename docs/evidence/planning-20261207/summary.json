@@ -1,0 +1,202 @@
+[
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "planner": "uniform",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.45219999999999994,
+    "ci_lower": 0.3849720000000001,
+    "ci_upper": 0.5163258749999999
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "planner": "value_greedy",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.578765,
+    "ci_lower": 0.5048588749999999,
+    "ci_upper": 0.6525163749999999
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "planner": "reactive",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.773195,
+    "ci_lower": 0.72245225,
+    "ci_upper": 0.828280375
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "planner": "static_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.568485,
+    "ci_lower": 0.512283125,
+    "ci_upper": 0.627780375
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "planner": "belief_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.5736199999999999,
+    "ci_lower": 0.4955038749999999,
+    "ci_upper": 0.65022375
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "planner": "uniform",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.45219999999999994,
+    "ci_lower": 0.3849720000000001,
+    "ci_upper": 0.5163258749999999
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "planner": "value_greedy",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.578765,
+    "ci_lower": 0.5048588749999999,
+    "ci_upper": 0.6525163749999999
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "planner": "reactive",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.7090349999999999,
+    "ci_lower": 0.6469566250000001,
+    "ci_upper": 0.7661152500000001
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "planner": "static_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.568485,
+    "ci_lower": 0.512283125,
+    "ci_upper": 0.627780375
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "planner": "belief_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.5736199999999999,
+    "ci_lower": 0.4955038749999999,
+    "ci_upper": 0.65022375
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "planner": "uniform",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.42791999999999997,
+    "ci_lower": 0.366858125,
+    "ci_upper": 0.48968012499999997
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "planner": "value_greedy",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.4980100000000001,
+    "ci_lower": 0.403549375,
+    "ci_upper": 0.5940483750000001
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "planner": "reactive",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.74074,
+    "ci_lower": 0.663115125,
+    "ci_upper": 0.8126906249999999
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "planner": "static_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.51657,
+    "ci_lower": 0.42816675,
+    "ci_upper": 0.6031016250000001
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "planner": "belief_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.440085,
+    "ci_lower": 0.35384324999999994,
+    "ci_upper": 0.52385775
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "planner": "uniform",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.42791999999999997,
+    "ci_lower": 0.366858125,
+    "ci_upper": 0.48968012499999997
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "planner": "value_greedy",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.4980100000000001,
+    "ci_lower": 0.403549375,
+    "ci_upper": 0.5940483750000001
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "planner": "reactive",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.674635,
+    "ci_lower": 0.58039775,
+    "ci_upper": 0.766017
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "planner": "static_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.51657,
+    "ci_lower": 0.42816675,
+    "ci_upper": 0.6031016250000001
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "planner": "belief_sse",
+    "episodes": 20,
+    "evaluable": 20,
+    "mean": 0.440085,
+    "ci_lower": 0.35384324999999994,
+    "ci_upper": 0.52385775
+  }
+]

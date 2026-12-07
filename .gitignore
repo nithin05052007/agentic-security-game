@@ -85,3 +85,6 @@ coverage.xml
 /data/splits/*.txt
 /data/splits/*.yaml
 /data/splits/export_*/
+
+# Local verification logs
+verification-*.txt

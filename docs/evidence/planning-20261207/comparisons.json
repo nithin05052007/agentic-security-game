@@ -1,0 +1,178 @@
+[
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "baseline": "uniform",
+    "paired_n": 20,
+    "mean_difference": 0.12142000000000001,
+    "wilcoxon_statistic": 25.0,
+    "p_value": 0.001689910888671875,
+    "paired_standardized_effect": 0.8471270351508424,
+    "holm_p_value": 0.021968841552734375
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "baseline": "value_greedy",
+    "paired_n": 20,
+    "mean_difference": -0.005144999999999994,
+    "wilcoxon_statistic": 104.0,
+    "p_value": 0.9854354858398438,
+    "paired_standardized_effect": -0.023490897371176253,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "baseline": "reactive",
+    "paired_n": 20,
+    "mean_difference": -0.199575,
+    "wilcoxon_statistic": 7.0,
+    "p_value": 3.62396240234375e-05,
+    "paired_standardized_effect": -1.1667482055298024,
+    "holm_p_value": 0.000579833984375
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.0,
+    "baseline": "static_sse",
+    "paired_n": 20,
+    "mean_difference": 0.005134999999999998,
+    "wilcoxon_statistic": 84.0,
+    "p_value": 0.9479148130096964,
+    "paired_standardized_effect": 0.028978443453714735,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "baseline": "uniform",
+    "paired_n": 20,
+    "mean_difference": 0.12142000000000001,
+    "wilcoxon_statistic": 25.0,
+    "p_value": 0.001689910888671875,
+    "paired_standardized_effect": 0.8471270351508424,
+    "holm_p_value": 0.021968841552734375
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "baseline": "value_greedy",
+    "paired_n": 20,
+    "mean_difference": -0.005144999999999994,
+    "wilcoxon_statistic": 104.0,
+    "p_value": 0.9854354858398438,
+    "paired_standardized_effect": -0.023490897371176253,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "baseline": "reactive",
+    "paired_n": 20,
+    "mean_difference": -0.135415,
+    "wilcoxon_statistic": 44.0,
+    "p_value": 0.021484375,
+    "paired_standardized_effect": -0.6682503365556188,
+    "holm_p_value": 0.236328125
+  },
+  {
+    "attacker": "rational",
+    "sigma": 0.1,
+    "baseline": "static_sse",
+    "paired_n": 20,
+    "mean_difference": 0.005134999999999998,
+    "wilcoxon_statistic": 84.0,
+    "p_value": 0.9479148130096964,
+    "paired_standardized_effect": 0.028978443453714735,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "baseline": "uniform",
+    "paired_n": 20,
+    "mean_difference": 0.012165,
+    "wilcoxon_statistic": 91.0,
+    "p_value": 0.601181013818558,
+    "paired_standardized_effect": 0.05622420691783673,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "baseline": "value_greedy",
+    "paired_n": 20,
+    "mean_difference": -0.057925000000000004,
+    "wilcoxon_statistic": 94.0,
+    "p_value": 0.7011814117431641,
+    "paired_standardized_effect": -0.17855249684191377,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "baseline": "reactive",
+    "paired_n": 20,
+    "mean_difference": -0.300655,
+    "wilcoxon_statistic": 11.0,
+    "p_value": 0.0001049041748046875,
+    "paired_standardized_effect": -1.034083896808409,
+    "holm_p_value": 0.0015735626220703125
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.0,
+    "baseline": "static_sse",
+    "paired_n": 20,
+    "mean_difference": -0.076485,
+    "wilcoxon_statistic": 52.0,
+    "p_value": 0.14458247203258678,
+    "paired_standardized_effect": -0.32727760103673714,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "baseline": "uniform",
+    "paired_n": 20,
+    "mean_difference": 0.012165,
+    "wilcoxon_statistic": 91.0,
+    "p_value": 0.601181013818558,
+    "paired_standardized_effect": 0.05622420691783673,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "baseline": "value_greedy",
+    "paired_n": 20,
+    "mean_difference": -0.057925000000000004,
+    "wilcoxon_statistic": 94.0,
+    "p_value": 0.7011814117431641,
+    "paired_standardized_effect": -0.17855249684191377,
+    "holm_p_value": 1.0
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "baseline": "reactive",
+    "paired_n": 20,
+    "mean_difference": -0.23455000000000004,
+    "wilcoxon_statistic": 16.0,
+    "p_value": 0.0003223419189453125,
+    "paired_standardized_effect": -0.9659972301983518,
+    "holm_p_value": 0.004512786865234375
+  },
+  {
+    "attacker": "suqr",
+    "sigma": 0.1,
+    "baseline": "static_sse",
+    "paired_n": 20,
+    "mean_difference": -0.076485,
+    "wilcoxon_statistic": 52.0,
+    "p_value": 0.14458247203258678,
+    "paired_standardized_effect": -0.32727760103673714,
+    "holm_p_value": 1.0
+  }
+]

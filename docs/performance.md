@@ -1,3 +1,5 @@
+> Historical research material. Use [current verified status](PROJECT_STATUS.md) for portfolio claims; older detector/planning scores and deployment wording are not current evidence.
+
 # Historical Local Performance & Latency Benchmark
 
 **Hardware:** Local Intel CPU (Windows 11, x86_64, CPU inference)  

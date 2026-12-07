@@ -1,0 +1,26 @@
+{
+  "seed_start": 20261207,
+  "num_seeds": 20,
+  "grid_height": 5,
+  "grid_width": 5,
+  "budget": 2.0,
+  "max_steps": 40,
+  "arrival_rate": 0.35,
+  "noise_levels": [
+    0.0,
+    0.1
+  ],
+  "attackers": [
+    "rational",
+    "suqr"
+  ],
+  "planners": [
+    "uniform",
+    "value_greedy",
+    "reactive",
+    "static_sse",
+    "belief_sse"
+  ],
+  "bootstrap_samples": 2000,
+  "scope": "Corrected cell-coverage simulation with frozen HISTORICAL detector-noise and calibration assumptions. Not current detector validation, real-world protection, or feasible UAV routing."
+}

@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "images": 2483,
+  "downloaded_bytes": 205065517,
+  "aggregate_cap_bytes": 900000000,
+  "manifest_sha256": "33274c773de0d1b97a7863ff0a9db348020d1739546cf7d63cd84ea3913a7517",
+  "scope": "Official manifest frame/label reconstruction. This does not recover deleted trained weights or prove byte identity to lost files.",
+  "source": "https://lila.science/datasets/conservationdrones",
+  "license": "Community Data License Agreement (permissive variant), as linked by the official source",
+  "splits": {
+    "train": 1683,
+    "val": 400,
+    "test": 400
+  },
+  "human_boxes": {
+    "train": 980,
+    "val": 142,
+    "test": 208
+  },
+  "recovery_ledger_sha256": "08e347928c8fcacaac2cfd5cfcf2649e2bf5effcc70ca50951bb9af264fb1b6c"
+}

@@ -1,3 +1,5 @@
+> Historical research material. Use [current verified status](../PROJECT_STATUS.md) for portfolio claims; older detector/planning scores and deployment wording are not current evidence.
+
 # Executive Brief: Agentic Security Game (ASG)
 
 **Target Venues:** CV4Animals Workshop, AI for Social Good Track, GameSec  
