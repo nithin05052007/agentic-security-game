@@ -49,7 +49,7 @@ Use Python 3.10 in an isolated environment. On Linux/macOS activate with `source
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[dev,serve]"
 python -m ruff check src/ tests/
 python -m ruff format --check src/ tests/

@@ -5,7 +5,7 @@ The approved cleanup and focused-evidence plan is recorded in [the implementatio
 ## Changes and measured checks
 
 - Added `types-PyYAML` to development dependencies, resolving the missing-stub failure from the last GitHub CI run.
-- Verified 301 CPU tests passed, with one expected skip for unavailable historical results. Ruff lint/format and mypy passed.
+- Verified 305 CPU tests passed, with one expected skip for unavailable historical results. Ruff lint/format and mypy passed.
 - Ran 400 episodes under the predeclared paired-seed protocol; all conditions and raw records are preserved in [the evidence directory](../evidence/planning-20261207/README.md).
 - Replaced the front-page portfolio claims with the current evidence, runnable commands, failure findings and interview guidance.
 - Preserved the legacy source and historical research overview/status. No claim that the old full research roadmap is complete.
@@ -16,7 +16,7 @@ The reactive policy has the highest mean protection in all four measured conditi
 
 The experiment records its parent Git SHA, dirty state, config/source/calibration SHA-256 values, package versions and all episodes. Hashes identify the exact measured source; the parent SHA alone does not capture the uncommitted follow-up. The measured runner is preserved alongside the evidence before later documentation changes.
 
-The Windows environment snapshot is not a cross-platform hash lock. A local CI-equivalent pass does not establish a remote Actions pass. Docker, concurrent API isolation and fresh detector evidence remain separate checks.
+The Windows environment snapshot is not a cross-platform hash lock. A local CI-equivalent pass does not establish a remote Actions pass. Docker and concurrent API isolation remain separate checks. The [new detector pilot](../evidence/human-pilot-20261207/README.md) documents weak performance after data reconstruction.
 
 ## Deleted data recovery
 
